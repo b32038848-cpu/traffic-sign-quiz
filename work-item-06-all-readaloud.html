@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>烘焙食品丙級－工作項目六：食品之貯存（朗讀題庫）</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;background:#f4f5f7;color:#222}
+main{max-width:760px;margin:auto;padding:18px}h1{font-size:1.35rem;line-height:1.5}.sub{color:#555}
+.controls,.card{background:white;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #0000000d}
+button,select{font:inherit;padding:10px 13px;border:1px solid #bbb;border-radius:9px;background:white;margin:4px}
+button.primary{background:#243b53;color:white;border-color:#243b53}
+.question{font-size:1.05rem;line-height:1.7}.answer{font-size:1.05rem;color:#155b3b;font-weight:700;margin-top:10px}
+nav{display:flex;flex-wrap:wrap;gap:4px}.muted{color:#666;font-size:.9rem}
+</style></head><body><main>
+<h1>工作項目六：食品之貯存</h1><div class="sub">官方題庫共59題｜每10題一組｜僅顯示題目與正確答案</div>
+<div class="controls">
+<label for="group">選擇組別：</label><select id="group"></select>
+<div><button class="primary" id="prev">上一題</button><button class="primary" id="next">下一題</button></div>
+<div><button class="primary" id="speak">朗讀本題</button><button id="all">連續朗讀本組</button><button id="stop">停止朗讀</button></div>
+<div class="muted" id="status" aria-live="polite"></div>
+</div>
+<section class="card"><div class="muted" id="number"></div><div class="question" id="question"></div><div class="answer" id="answer"></div></section>
+<div class="controls"><nav id="nav"></nav></div>
+<p class="muted">語音使用裝置瀏覽器內建中文語音；若沒有聲音，請確認裝置已安裝中文語音服務並提高媒體音量。</p>
+</main><script>
+const items = [["下列原料何者不宜保存在常溫乾燥區（20℃，65％RH）？", "③ 奶油"], ["提高食品保存性之原理何者為誤？", "④ 酸度降低"], ["食品貯存時溫度會影響品質所以？", "③ 應低溫保存"], ["生鮮奇異果應？", "② 低溫冷藏"], ["雞蛋布丁餡", "② 煮好應冷藏貯存"], ["香蕉貯存最合適之溫度為？", "② 10℃～15℃"], ["木瓜貯存最合適之溫度為？", "② 7℃～10℃"], ["製造奶粉及蛋白粉的乾燥脫水方式一般採用？", "③ 噴霧乾燥法"], ["焦糖液保存溫度？", "① 0～5℃"], ["下列何種加工方法可保存最完整之營養成分？", "② 冷凍乾燥"], ["酸性食品與低酸性食品之 pH 界限為？", "② 4.6"], ["低酸性食品之 pH 值應？", "② 大於 4.6"], ["肉類貯存最合適之相對濕度為？", "④ 80～90％"], ["出爐後的蛋糕須冷卻至？", "④ 30℃以下才可包裝"], ["貯存麵粉的最適溫度是？", "② 18～24℃"], ["香辛料之芳香成分，易於揮發及氧化變質，因此選購香辛料時最好不超過？", "① 3個月"], ["鮮奶品易遭受細菌污染，須經常置於？", "② 1～5℃"], ["食品之冷藏，必須保存在？", "① 7℃以下"], ["無論那一種新鮮奶油，均須隨時存放於？", "① 1～5℃的冰箱"], ["食品之熱藏，溫度至少應保持在？", "④ 65℃"], ["麵粉應貯藏於？", "① 陰涼乾燥之處"], ["全胚芽如長時間的貯藏，何種成分的含量會增加？", "③ 游離脂肪酸"], ["烘焙食品貯藏條件應選擇？", "① 陰冷、乾燥的地方"], ["發粉應貯放於？", "① 陰涼乾燥的地方"], ["蛋糕容易發黴，常常由於？", "① 出爐後長時間放置於高溫、高濕之環境中"], ["下列奶製品最具貯藏性的是？", "① 奶粉"], ["未開封的乾酵母（即發酵母）貯存於21℃(70℉)可以保存？", "③ 2年"], ["下列何項可促進黴菌繁殖生長？", "① 水分高"], ["麵粉貯藏之理想濕度為？", "③ 55～65％"], ["新鮮雞蛋買來後最好放置於？", "② 冷藏冰箱"], ["一般沙拉油放置一段時間，會？", "② 酸敗"], ["下列何者無法延長烘焙食品之保存期間？", "④ 加熱處理"], ["冷凍蛋解凍後最好幾天內用完？", "① 1天內用完"], ["烘焙食品超過保存期限應？", "② 丟棄"], ["食品之貯存應考慮？", "① 分門別類"], ["冰淇淋蛋糕一定要如何保存？", "② 冷凍"], ["麵包放置一段時間後會變硬是因為何者老化之關係？", "② 澱粉老化"], ["冷凍食品之保存溫度為？", "④ -18℃以下"], ["下列何種材料無法用以延緩麵包老化？", "④ 膨大劑"], ["下列何種原因不會造成麵包產品貯藏性不良？", "④ 奶粉太多"], ["食品原料僅當做加工前之原料而已，故保存時應如何處理？", "④ 依其性質分開保存"], ["為避免蛋糕容易發黴，出爐後應？", "③ 放在乾燥陰涼處"], ["冷藏食品溫度要保持在？", "③ 7℃以下"], ["使用食品添加物時應如何貯存？", "② 分開貯存，並由專人管理"], ["調理麵包使用之蔬菜應洗滌，殺菁後才使用，下列各項何者正確？", "④ 應儘速使用完畢"], ["下列何者應貯存於7℃以下之冷藏櫃販售？", "① 布丁派"], ["新鮮酵母最適當之貯存溫度範圍？", "③ 1～10℃"], ["液體蛋是很方便之烘焙材料，下列敘述何者不正確？", "④ 液體蛋可以常溫保存"], ["下列何種油脂貯存於較高溫（如35℃）易變質？", "② 自製豬油"], ["巧克力應貯存於？", "③ 低溫乾燥之場所"], ["下列敘述何者不正確？", "② 內包裝印刷愈漂亮愈好，所以油墨種類要多"], ["製作布丁餡其貯存時考慮之因素不包含？", "③ pH值"], ["有關麵粉之貯藏，下列何者有誤？", "④ 麵粉靠近牆壁放置"], ["雞蛋及其相關產品所引起的食物中毒，是由下列何種菌造成？", "③ 沙門氏桿菌"], ["蛋經貯藏後蛋白會釋出二氧化碳，使其pH值升高至？", "④ 9～9.5"], ["低溫食品之理貨及裝卸，應於攝氏幾度以下場所迅速進行？", "① 15℃"], ["下列何者不是實施食品HACCP制度之特色？", "④ 重視傳統性之管理"], ["對於一般食品工廠作業區之清潔度區分，下列敘述何者正確？", "④ 外包裝室屬於一般作業區"], ["食物不可暴露在危險溫度帶超過4小時，此溫度帶是？", "④ 5～60℃"]];
+const group=document.getElementById('group'), nav=document.getElementById('nav');
+let current=0, playing=false, runToken=0;
+for(let start=0;start<items.length;start+=10){let end=Math.min(start+10,items.length);let o=document.createElement('option');o.value=start;o.textContent=`第${Math.floor(start/10)+1}組（${start+1}～${end}題）`;group.append(o)}
+function bounds(){let s=Number(group.value);return [s,Math.min(s+10,items.length)]}
+function render(){
+ let [s,e]=bounds();current=Math.max(s,Math.min(current,e-1));
+ document.getElementById('number').textContent=`第${current+1}題／共${items.length}題`;
+ document.getElementById('question').textContent=items[current][0];
+ document.getElementById('answer').textContent='正確答案：'+items[current][1];
+ nav.innerHTML='';for(let i=s;i<e;i++){let b=document.createElement('button');b.textContent=i+1;b.className=i===current?'primary':'';b.onclick=()=>{stop();current=i;render()};nav.append(b)}
+ document.getElementById('status').textContent=`目前第${current-s+1}／${e-s}題`;
+}
+function stop(){runToken++;playing=false;if('speechSynthesis'in window) speechSynthesis.cancel()}
+function say(text){return new Promise(resolve=>{let u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=0.9;u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u)})}
+async function speakOne(){stop();await say(`第${current+1}題。${items[current][0]}。正確答案：${items[current][1]}。`)}
+async function speakAll(){stop();playing=true;let token=runToken;let [s,e]=bounds();for(let i=s;i<e;i++){if(token!==runToken)return;current=i;render();await say(`第${i+1}題。${items[i][0]}。正確答案：${items[i][1]}。`)}playing=false}
+group.onchange=()=>{stop();current=Number(group.value);render()};
+document.getElementById('prev').onclick=()=>{stop();let [s]=bounds();current=Math.max(s,current-1);render()};
+document.getElementById('next').onclick=()=>{stop();let [,e]=bounds();current=Math.min(e-1,current+1);render()};
+document.getElementById('speak').onclick=speakOne;
+document.getElementById('all').onclick=speakAll;
+document.getElementById('stop').onclick=stop;
+render();
+</script></body></html>
